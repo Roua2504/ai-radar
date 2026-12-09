@@ -18,11 +18,32 @@ Built while learning LLMs, agents, local models and deep learning. Everything ru
 - The 1B model failed a reasoning question and **hallucinated** a claim in a summary; the 3B model got both right.
 - Decision: use the 3B model for summaries, because accuracy matters more than speed.
 
+## Phase 1: the first Radar
+
+```
+arXiv, Hugging Face, GitHub, Hacker News  ->  radar.db  ->  llama3.2 summary  ->  rating + score  ->  top 5 page
+```
+
+| File | What it does |
+|---|---|
+| `collect_*.py`, `collect_all.py` | Fetch new AI papers, models, projects and Show HN posts through free APIs |
+| `db.py` | SQLite storage, with no duplicates and migrations that keep data |
+| `summarise.py` | 2-sentence summaries with a system prompt + a few-shot example |
+| `rank.py` | Structured JSON ratings (Pydantic schema) with a rubric, mixed with popularity and freshness |
+| `app.py` | Streamlit page: top 5, all items, 👍/👎 feedback (training data for Phase 2) |
+| `morning.py`, `schedule_morning.ps1` | Runs everything every weekday morning with Windows Task Scheduler |
+
+### What I learned
+- Small models copy the **shape** of instructions ("Here are 2 sentences: 1. ..."): a few-shot example fixed it, but examples also pass on their own habits.
+- LLM judges without a rubric give everything the same score; with a rubric the scores spread out, but they cluster on a few values.
+- Errors travel downstream: a hallucinated summary ("MCP = Mesh Compression Protocol") led to a wrong rating.
+
 ## Run it
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install ollama
+pip install ollama arxiv httpx pydantic streamlit
 ollama pull llama3.2
-python hello.py
+python morning.py          # collect, summarise, rank
+streamlit run app.py       # open http://localhost:8501
 ```

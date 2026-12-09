@@ -10,6 +10,9 @@ __pycache__/
 # The Radar's database: personal data, rebuilt by the collectors
 radar.db
 
+# The morning run's log, personal and rebuilt every day
+logs/
+
 # Secrets and local settings, never upload these
 .env
 
