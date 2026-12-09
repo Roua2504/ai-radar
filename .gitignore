@@ -1,0 +1,15 @@
+# Files Git must NOT save or upload
+
+# The private Python environment: big, and anyone can recreate it
+.venv/
+
+# Python's automatic cache files
+__pycache__/
+*.pyc
+
+# Secrets and local settings, never upload these
+.env
+
+# Editor and Windows clutter
+.vscode/
+Thumbs.db
