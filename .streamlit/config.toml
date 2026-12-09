@@ -1,0 +1,8 @@
+# Streamlit settings for AI Radar
+
+[server]
+address = "localhost"   # only this PC can open the page, not the office network
+headless = true         # don't open a browser tab automatically
+
+[browser]
+gatherUsageStats = false  # don't send usage statistics to Streamlit

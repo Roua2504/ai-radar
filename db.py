@@ -47,6 +47,7 @@ NEW_COLUMNS = [
     ("is_ai", "INTEGER"),     # step 1.4: 1 if the model says it's really about AI
     ("interest", "INTEGER"),  # step 1.4: model's interest rating for you, 0 to 10
     ("reason", "TEXT"),       # step 1.4: one line explaining the rating
+    ("feedback", "INTEGER"),  # step 1.5: your click, 1 = like, -1 = dislike (Phase 2 learns from it)
 ]
 
 
