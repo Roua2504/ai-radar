@@ -28,11 +28,26 @@ def connect():
             popularity   REAL,              -- stars / likes / points (none for papers)
             collected_at TEXT NOT NULL,     -- when the Radar found it
             ai_summary   TEXT,              -- filled later by the model (step 1.3)
-            score        REAL               -- filled later by the ranker (step 1.4)
+            score        REAL               -- final ranking score, 0 to 1 (step 1.4)
         )
         """
     )
+
+    # MIGRATION: add columns that newer steps need, keeping the existing data.
+    # (Before, we deleted radar.db to change the table. Real apps can't do that.)
+    existing = {row["name"] for row in conn.execute("PRAGMA table_info(items)")}
+    for name, kind in NEW_COLUMNS:
+        if name not in existing:
+            conn.execute(f"ALTER TABLE items ADD COLUMN {name} {kind}")
     return conn
+
+
+# Columns added after the table was first created.
+NEW_COLUMNS = [
+    ("is_ai", "INTEGER"),     # step 1.4: 1 if the model says it's really about AI
+    ("interest", "INTEGER"),  # step 1.4: model's interest rating for you, 0 to 10
+    ("reason", "TEXT"),       # step 1.4: one line explaining the rating
+]
 
 
 def save_item(conn, item_id, source, title, url, text, published, popularity=None):
