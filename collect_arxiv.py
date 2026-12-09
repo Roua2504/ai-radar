@@ -36,6 +36,7 @@ def collect():
         )
         new += is_new
     conn.commit()  # actually write the changes to the file
+    # (papers have no stars or likes, so popularity stays empty)
     conn.close()
     print(f"arXiv: {new} new papers saved (out of {HOW_MANY} checked).")
 
