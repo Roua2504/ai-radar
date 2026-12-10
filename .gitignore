@@ -9,6 +9,8 @@ __pycache__/
 
 # The Radar's database: personal data, rebuilt by the collectors
 radar.db
+radar.db-wal
+radar.db-shm
 
 # The morning run's log, personal and rebuilt every day
 logs/

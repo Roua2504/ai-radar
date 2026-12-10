@@ -106,7 +106,8 @@ def compute_scores(conn):
 def top_five(conn):
     # Best scores first, but at most 2 per source, so you get a mix.
     picked, per_source = [], {}
-    for item in conn.execute("SELECT * FROM items WHERE score > 0 ORDER BY score DESC"):
+    # fetchall() closes the read at once (stopping after 5 would leave it open and lock writes).
+    for item in conn.execute("SELECT * FROM items WHERE score > 0 ORDER BY score DESC").fetchall():
         if per_source.get(item["source"], 0) < 2:
             picked.append(item)
             per_source[item["source"]] = per_source.get(item["source"], 0) + 1

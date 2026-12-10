@@ -21,7 +21,7 @@ OLLAMA_APP = r"D:\Programs\Ollama\ollama app.exe"
 OLLAMA_URL = "http://127.0.0.1:11434"
 
 # The 3 steps, in order. Each is a separate Python program.
-STEPS = ["collect_all.py", "summarise.py", "rank.py"]
+STEPS = ["collect_all.py", "summarise.py", "rank.py", "cards.py", "screenshots.py"]
 
 
 def log(message):

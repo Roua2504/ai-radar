@@ -30,7 +30,10 @@ arXiv, Hugging Face, GitHub, Hacker News  ->  radar.db  ->  llama3.2 summary  ->
 | `db.py` | SQLite storage, with no duplicates and migrations that keep data |
 | `summarise.py` | 2-sentence summaries with a system prompt + a few-shot example |
 | `rank.py` | Structured JSON ratings (Pydantic schema) with a rubric, mixed with popularity and freshness |
-| `app.py` | Streamlit page: top 5, all items, 👍/👎 feedback (training data for Phase 2) |
+| `cards.py` | Turns each item into a 3-second card: emoji, one simple line, kind, who it's for, "try it today" |
+| `glossary.py` | Hand-written simple meanings of AI words (never invented by the model) |
+| `screenshots.py` | Finds a real picture and demo video for each item (README screenshots, uploaded videos, YouTube, paper figures, site previews) and checks each video link really is a video |
+| `app.py` | Streamlit page: ⚡ Quick rate (one card at a time), 🏆 Top 5, 📋 All; 👍/👎 = training data for Phase 2 |
 | `morning.py`, `schedule_morning.ps1` | Runs everything every weekday morning with Windows Task Scheduler |
 
 ### What I learned

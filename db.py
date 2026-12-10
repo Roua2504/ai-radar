@@ -12,8 +12,16 @@ DB_FILE = "radar.db"
 
 def connect():
     # Open the database file (Python creates it the first time).
-    conn = sqlite3.connect(DB_FILE)
+    # timeout=15: if another program is writing, wait up to 15 s instead of failing at once.
+    conn = sqlite3.connect(DB_FILE, timeout=15)
     conn.row_factory = sqlite3.Row  # lets us read columns by name: row["title"]
+    # WAL mode: the page can read while the morning run or a 👍 click writes.
+    # (Default mode blocks all writing while anything is reading -> "database is locked".)
+    # Switching needs nobody else using the file; WAL is then saved in the file for good.
+    try:
+        conn.execute("PRAGMA journal_mode=WAL")
+    except sqlite3.OperationalError:
+        pass  # someone is busy with the file: keep going, we'll switch another time
 
     # Create the table if it doesn't exist yet. One row = one news item.
     conn.execute(
@@ -48,6 +56,14 @@ NEW_COLUMNS = [
     ("interest", "INTEGER"),  # step 1.4: model's interest rating for you, 0 to 10
     ("reason", "TEXT"),       # step 1.4: one line explaining the rating
     ("feedback", "INTEGER"),  # step 1.5: your click, 1 = like, -1 = dislike (Phase 2 learns from it)
+    ("emoji", "TEXT"),        # cards: one emoji that pictures the item
+    ("one_liner", "TEXT"),    # cards: what it is, in max 12 simple words
+    ("kind", "TEXT"),         # cards: Tool / Model / Research / Demo / Learning / Other
+    ("who_for", "TEXT"),      # cards: who it is for, 2-4 words
+    ("can_try", "INTEGER"),   # cards: 1 if you can try or use it today
+    ("example", "TEXT"),      # cards: "Imagine..." an everyday example of what it does
+    ("image_url", "TEXT"),    # screenshots: a real picture of it. NULL = not looked yet, "" = none found
+    ("video_url", "TEXT"),    # screenshots: a demo video (file, GitHub upload or "youtube:ID")
 ]
 
 
